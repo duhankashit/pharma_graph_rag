@@ -1,0 +1,15 @@
+Sample questions for the WHO essential medicines GraphRAG API
+
+General questions
+- What information is available about paracetamol in the WHO Model List?
+- Which medicines are linked to malaria?
+- What indications are connected to amoxicillin?
+- What dosage forms are listed for morphine?
+- What routes of administration are linked to insulin?
+- Which therapeutic classes are represented in the graph?
+- Which medicines are recommended for children?
+- What graph evidence is available for aspirin?
+
+Replace medicine names, conditions, and populations with terms found in the
+ingested knowledge graph. Answers depend on the entities and relationships
+extracted from the PDF and may be limited when the graph has no matching facts.

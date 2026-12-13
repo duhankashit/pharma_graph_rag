@@ -34,3 +34,31 @@ text chunks used for provenance. If Bedrock returns invalid or truncated JSON,
 the script retries the affected chunk by splitting it into smaller requests;
 it stops with an explicit error if the response remains invalid after bounded
 retries.
+
+## Run the GraphRAG API
+
+The `backend/` package exposes a FastAPI service that finds matching medicine
+entities and their relationships in Neo4j, then uses Bedrock to answer from
+that retrieved graph context. Answers include source and page references when
+available. Ingest the PDF first so the graph contains data to retrieve.
+
+Install dependencies and start the API from the project root:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m uvicorn backend.main:app --reload
+```
+
+The API listens on `http://127.0.0.1:8000` by default. Open
+`http://127.0.0.1:8000/docs` for interactive documentation. Check service
+liveness with `GET /health`, and submit questions with `POST /query`:
+
+```powershell
+Invoke-RestMethod -Uri http://127.0.0.1:8000/query -Method Post `
+  -ContentType "application/json" `
+  -Body '{"question":"What is aspirin used for?","top_k":5}'
+```
+
+The query request accepts `question` (3-1000 characters) and optional `top_k`
+(1-10, default 5). AWS credentials use the standard boto3 credential chain or
+the optional access-key variables in `.env`.
