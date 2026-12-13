@@ -1,5 +1,13 @@
 # pharma_graph_rag
 
+### Welcome screen
+
+![PharmaGraph chat welcome screen](screenshots/chat-welcome.png)
+
+### Answer with source references
+
+![PharmaGraph answer with source references](screenshots/chat-answer.png)
+
 ## Ingest the WHO essential medicines list
 
 The `src/ingest_who_essential_medicines.py` script processes
@@ -77,13 +85,3 @@ Open the Vite URL shown in the terminal (usually `http://localhost:5173`).
 The frontend proxies API requests to FastAPI on port 8000. Chat messages live
 only in browser memory and are cleared when you refresh or start a new chat;
 the frontend does not save conversation history.
-
-## Frontend screenshots
-
-### Welcome screen
-
-![PharmaGraph chat welcome screen](screenshots/chat-welcome.png)
-
-### Answer with source references
-
-![PharmaGraph answer with source references](screenshots/chat-answer.png)
