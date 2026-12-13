@@ -60,5 +60,30 @@ Invoke-RestMethod -Uri http://127.0.0.1:8000/query -Method Post `
 ```
 
 The query request accepts `question` (3-1000 characters) and optional `top_k`
-(1-10, default 5). AWS credentials use the standard boto3 credential chain or
+(1-25, default 5). AWS credentials use the standard boto3 credential chain or
 the optional access-key variables in `.env`.
+
+## Run the React chat frontend
+
+Start the backend as above, then open a second terminal at the project root:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the Vite URL shown in the terminal (usually `http://localhost:5173`).
+The frontend proxies API requests to FastAPI on port 8000. Chat messages live
+only in browser memory and are cleared when you refresh or start a new chat;
+the frontend does not save conversation history.
+
+## Frontend screenshots
+
+### Welcome screen
+
+![PharmaGraph chat welcome screen](screenshots/chat-welcome.png)
+
+### Answer with source references
+
+![PharmaGraph answer with source references](screenshots/chat-answer.png)
